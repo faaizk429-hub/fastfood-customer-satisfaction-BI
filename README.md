@@ -2,27 +2,21 @@ Fast Food Customer Satisfaction – Business Intelligence Project
 
 Project Overview
 
-This project focuses on analysing fast-food customer satisfaction using data analytics, Python and Microsoft Power BI.
-
-The project aims to explore customer reviews, identify important review aspects and present insights through an interactive dashboard.
+This project analyses customer satisfaction and service experiences in fast-food restaurants using Python, sentiment analysis, statistical techniques and Microsoft Power BI.
 
 Project Contents
 
-The repository contains:
-
-* FastFood_Dashboard.pbip – Power BI dashboard project.
-* FastFood_Dashboard_v2_final.pbix – Final Power BI dashboard file.
-* FastFood_Dashboard.Report – Power BI report definition.
-* FastFood_Dashboard.SemanticModel – Power BI semantic model.
-* fastfood_pipeline.py – Python data processing pipeline.
-* data/ – Project datasets.
-* requirements.txt – Python dependencies.
+* fastfood_pipeline.py – Python data processing and analysis pipeline.
+* FastFood_Dashboard_v2_final.pbix – Final Power BI dashboard.
+* FastFood_Dashboard.pbip – Power BI project file.
+* FastFood_Dashboard.Report/ – Power BI report definition.
+* FastFood_Dashboard.SemanticModel/ – Power BI semantic model.
+* requirements.txt – Required Python libraries.
 
 Technologies Used
 
 * Python
-* Pandas
-* NumPy
+* Pandas and NumPy
 * SciPy
 * Scikit-learn
 * Statsmodels
@@ -31,7 +25,7 @@ Technologies Used
 
 Installation
 
-1. Install Python on your computer.
+1. Install Python.
 2. Download or clone this repository.
 3. Open Command Prompt in the project folder.
 4. Install the required libraries:
@@ -40,20 +34,23 @@ pip install -r requirements.txt
 
 Running the Python Pipeline
 
-Run the following command from the project directory:
+The pipeline requires:
 
-python fastfood_pipeline.py
+* The original customer reviews CSV file.
+* An output folder where the processed datasets and analysis results will be saved.
 
-Note: The pipeline may require additional configuration depending on its input files.
+Run this command from the project folder, replacing the example input path with the actual location of your CSV file:
+
+python fastfood_pipeline.py "path/to/raw_reviews.csv" "output"
+
+The pipeline generates processed datasets, statistical results and files for use in Power BI.
+
+Note: The original input dataset is not included in this repository. You must have authorised access to the dataset to run the pipeline.
 
 Power BI Dashboard
 
-Open the Power BI project or PBIX file using Microsoft Power BI Desktop to view the dashboard.
+Open FastFood_Dashboard_v2_final.pbix using Microsoft Power BI Desktop to view the dashboard.
 
 Project Purpose
 
-The project demonstrates the use of data analytics and business intelligence techniques to understand customer satisfaction and communicate findings through visualisations.
-
-Author
-
-Fast Food Customer Satisfaction – Business Intelligence Dissertation Project.
+The project demonstrates how business intelligence and data analytics can be used to understand customer satisfaction, identify service improvement areas and communicate findings through interactive visualisations.

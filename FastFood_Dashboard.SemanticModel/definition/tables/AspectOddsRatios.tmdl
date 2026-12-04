@@ -1,0 +1,67 @@
+table AspectOddsRatios
+	lineageTag: 0968e217-f57f-42f1-898d-8610f51a157e
+
+	column Aspect
+		dataType: string
+		lineageTag: 8b3d38a5-024d-4fa6-8a8d-944b434c7e4a
+		summarizeBy: none
+		sourceColumn: Aspect
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator
+		dataType: string
+		lineageTag: f41f726b-2f44-4fb9-a075-977cf0f894be
+		summarizeBy: none
+		sourceColumn: Indicator
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Odds ratio'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 661ffa5f-81d4-4cf0-b0c0-e6565465705f
+		summarizeBy: none
+		sourceColumn: Odds ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OR 95% CI low'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 264ecf19-5f18-4b95-8c87-4cfaa56a4f3d
+		summarizeBy: none
+		sourceColumn: OR 95% CI low
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'OR 95% CI high'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 278078a6-46ee-41aa-9298-484c1158c3f7
+		summarizeBy: none
+		sourceColumn: OR 95% CI high
+
+		annotation SummarizationSetBy = Automatic
+
+	column p
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 260d6f7f-6d27-4e69-80cc-88ec6297af11
+		summarizeBy: none
+		sourceColumn: p
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AspectOddsRatios = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "StatOddsRatios.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Aspect", type text}, {"Indicator", type text}, {"Odds ratio", type number}, {"OR 95% CI low", type number}, {"OR 95% CI high", type number}, {"p", type number}}, "en-US")
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

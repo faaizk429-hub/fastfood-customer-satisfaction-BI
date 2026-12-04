@@ -1,0 +1,58 @@
+table Aspects
+	lineageTag: c0da988c-2d44-4d4e-9d86-6c82902387b3
+
+	/// Adjusted odds ratio of a 1-2 star rating (logistic regression, store-clustered SEs)
+	measure 'Odds Ratio (Negative Mention)' = CALCULATE(MAX(AspectOddsRatios[Odds ratio]), AspectOddsRatios[Indicator] = "Negative mention")
+		formatString: 0.00
+		displayFolder: 5 Statistics
+		lineageTag: 598fe14a-3c35-44e1-9aa3-7500ae034857
+
+	measure 'OR 95% CI Low' = CALCULATE(MAX(AspectOddsRatios[OR 95% CI low]), AspectOddsRatios[Indicator] = "Negative mention")
+		formatString: 0.00
+		displayFolder: 5 Statistics
+		lineageTag: e355d67a-bc26-4a19-ad64-6e47c8303365
+
+	measure 'OR 95% CI High' = CALCULATE(MAX(AspectOddsRatios[OR 95% CI high]), AspectOddsRatios[Indicator] = "Negative mention")
+		formatString: 0.00
+		displayFolder: 5 Statistics
+		lineageTag: 725659b7-0950-4ae5-bd13-705aae78741a
+
+	column Aspect
+		dataType: string
+		lineageTag: da4ecd11-de92-4ab2-bc16-ca6132943022
+		summarizeBy: none
+		sourceColumn: Aspect
+		sortByColumn: AspectOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column AspectOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 44337b55-19a3-4ee4-a860-6bf3fcd760f6
+		summarizeBy: none
+		sourceColumn: AspectOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SERVQUAL/DINESERV link'
+		dataType: string
+		lineageTag: 2a130077-270a-4b65-bc82-b2361815c06e
+		summarizeBy: none
+		sourceColumn: SERVQUAL/DINESERV link
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Aspects = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DimAspect.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"Aspect", type text}, {"AspectOrder", Int64.Type}, {"SERVQUAL/DINESERV link", type text}})
+				in
+				    ChangedType
+
+	annotation PBI_ResultType = Table
+

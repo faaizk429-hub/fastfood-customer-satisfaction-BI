@@ -1,0 +1,16 @@
+relationship rel_Reviews_Stores
+	fromColumn: 'McDonalds Reviews'.StoreID
+	toColumn: Stores.StoreID
+
+relationship rel_Aspects_Reviews
+	fromColumn: ReviewAspects.ReviewID
+	toColumn: 'McDonalds Reviews'.ReviewID
+
+relationship rel_Aspects_Dim
+	fromColumn: ReviewAspects.Aspect
+	toColumn: Aspects.Aspect
+
+relationship rel_OddsRatios_Dim
+	fromColumn: AspectOddsRatios.Aspect
+	toColumn: Aspects.Aspect
+

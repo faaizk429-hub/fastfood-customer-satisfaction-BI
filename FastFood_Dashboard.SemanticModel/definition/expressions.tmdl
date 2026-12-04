@@ -1,0 +1,7 @@
+expression DataFolder = "C:\Users\aditk\Documents\FastFood_Dissertation\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 5a0f2d4e-6c1b-4e8a-9d55-3b7c2f1a9e01
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

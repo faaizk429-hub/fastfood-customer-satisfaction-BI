@@ -1,0 +1,276 @@
+table 'McDonalds Reviews'
+	lineageTag: 06be8ca0-eb90-42b4-ae1c-6f59ecf041c3
+
+	measure 'Total Reviews' = COUNTROWS('McDonalds Reviews')
+		formatString: #,0
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: e77df8cb-c886-4d74-a567-6afe487a59a6
+
+	measure 'High Satisfaction Reviews' = CALCULATE([Total Reviews], KEEPFILTERS('McDonalds Reviews'[Stars] >= 4))
+		formatString: #,0
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: 5db36d55-11f7-48a4-97e2-d53a06da299d
+
+	measure 'High Satisfaction %' = DIVIDE([High Satisfaction Reviews], [Total Reviews])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: f2e763ac-4e39-4361-aebe-378b666698bc
+
+	measure 'Low Satisfaction Reviews' = CALCULATE([Total Reviews], KEEPFILTERS('McDonalds Reviews'[Stars] <= 2))
+		formatString: #,0
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: a3fa86ba-3b25-4fd5-9270-6db4df90f0b5
+
+	measure 'Low Satisfaction %' = DIVIDE([Low Satisfaction Reviews], [Total Reviews])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: e22282a4-6e58-4708-aa12-043301ec2bb3
+
+	measure 'Average Rating' = AVERAGE('McDonalds Reviews'[Stars])
+		formatString: 0.00
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: 2853a4ce-7715-4171-85ee-c55b70930046
+
+	measure 'Eligible Text Reviews' = CALCULATE([Total Reviews], KEEPFILTERS('McDonalds Reviews'[TextEligible] = TRUE()))
+		formatString: #,0
+		displayFolder: 2 Sentiment
+		lineageTag: 494d8bbb-a04c-4a01-a399-e4f7f8bbb537
+
+	measure 'Neutral Reviews' = CALCULATE([Total Reviews], KEEPFILTERS('McDonalds Reviews'[Stars] = 3))
+		formatString: #,0
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: bcb213e0-313a-40da-9e6e-540fcb2727fa
+
+	measure 'Neutral %' = DIVIDE([Neutral Reviews], [Total Reviews])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: a1767a9a-ef68-41de-bb46-071a8f120a99
+
+	/// High-satisfaction share minus low-satisfaction share
+	measure 'Net Satisfaction Score' = [High Satisfaction %] - [Low Satisfaction %]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: bce6fe90-9e7a-428f-9c3f-d79dbd5f025d
+
+	/// Wilson 95% lower bound for the low-satisfaction proportion
+	measure 'Low Sat % CI Lower' =
+			VAR n = [Total Reviews]
+			VAR p = [Low Satisfaction %]
+			VAR z = 1.96
+			RETURN
+			    IF(n > 0,
+			        (p + z ^ 2 / (2 * n) - z * SQRT(p * (1 - p) / n + z ^ 2 / (4 * n ^ 2))) / (1 + z ^ 2 / n))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: a79236e1-fd97-48cb-a181-2d736e9b421d
+
+	/// Wilson 95% upper bound for the low-satisfaction proportion
+	measure 'Low Sat % CI Upper' =
+			VAR n = [Total Reviews]
+			VAR p = [Low Satisfaction %]
+			VAR z = 1.96
+			RETURN
+			    IF(n > 0,
+			        (p + z ^ 2 / (2 * n) + z * SQRT(p * (1 - p) / n + z ^ 2 / (4 * n ^ 2))) / (1 + z ^ 2 / n))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Satisfaction KPIs
+		lineageTag: b13c6684-e288-4aab-bff9-f07b96c47cdc
+
+	/// Suppresses ratings for restaurants with fewer than 30 reviews
+	measure 'Average Rating (n>=30)' = IF([Total Reviews] >= 30, [Average Rating])
+		formatString: 0.00
+		displayFolder: 4 Restaurant
+		lineageTag: 75329345-1a20-47dd-9cce-c384f310e809
+
+	measure 'Low Satisfaction % (n>=30)' = IF([Total Reviews] >= 30, [Low Satisfaction %])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Restaurant
+		lineageTag: 8e1e7bd9-0336-4269-a762-7c88430fda3b
+
+	/// Mean VADER compound score (-1 to +1)
+	measure 'Avg Sentiment Score' = AVERAGE('McDonalds Reviews'[Compound])
+		formatString: +0.000;-0.000;0.000
+		displayFolder: 2 Sentiment
+		lineageTag: 5089347f-acc6-44b9-884d-e256fc28c4e2
+
+	measure 'Positive Sentiment %' = DIVIDE(CALCULATE([Eligible Text Reviews], KEEPFILTERS('McDonalds Reviews'[Sentiment] = "Positive")), [Eligible Text Reviews])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Sentiment
+		lineageTag: 0cd4b89a-1163-4346-a71b-e93eee31656e
+
+	measure 'Neutral Sentiment %' = DIVIDE(CALCULATE([Eligible Text Reviews], KEEPFILTERS('McDonalds Reviews'[Sentiment] = "Neutral")), [Eligible Text Reviews])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Sentiment
+		lineageTag: 192749e5-edb7-40f1-83e1-ab0f8cb0daf1
+
+	measure 'Negative Sentiment %' = DIVIDE(CALCULATE([Eligible Text Reviews], KEEPFILTERS('McDonalds Reviews'[Sentiment] = "Negative")), [Eligible Text Reviews])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Sentiment
+		lineageTag: 37b46721-7077-4e85-80b4-332f9ce4089e
+
+	/// Share of eligible reviews whose VADER label matches the rating-derived label
+	measure 'Rating-Sentiment Agreement %' = DIVIDE(CALCULATE([Eligible Text Reviews], KEEPFILTERS('McDonalds Reviews'[RatingSentimentAgreement] = "Agree")), [Eligible Text Reviews])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Sentiment
+		lineageTag: 503a77c6-77a7-4424-aafc-ecdf4bfde360
+
+	column ReviewID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9065b5d6-3d85-4dbf-a88a-b6f86aedee20
+		summarizeBy: none
+		sourceColumn: ReviewID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: string
+		lineageTag: 452ddde9-125c-477a-971f-1a4d76c86964
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stars
+		dataType: int64
+		formatString: 0
+		lineageTag: 165c4c4d-db13-4fe5-83a9-a2e98b91a914
+		summarizeBy: none
+		sourceColumn: Stars
+
+		annotation SummarizationSetBy = Automatic
+
+	column SatisfactionGroup
+		dataType: string
+		lineageTag: 8035294c-8d31-4efc-8487-03ad3d5cfb39
+		summarizeBy: none
+		sourceColumn: SatisfactionGroup
+		sortByColumn: SatisfactionOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column TextEligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 18b0176e-0cef-4fb3-be5f-5a1739370032
+		summarizeBy: none
+		sourceColumn: TextEligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column WordCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 3cccda1d-b6b2-499d-b92c-354de3af4f37
+		summarizeBy: sum
+		sourceColumn: WordCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewAge
+		dataType: string
+		lineageTag: e0e4064f-1aa2-47c8-9679-4f417a18a9af
+		summarizeBy: none
+		sourceColumn: ReviewAge
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewAgeMonths
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2f5cdf32-c2c9-46a4-870b-b339e16ae584
+		summarizeBy: none
+		sourceColumn: ReviewAgeMonths
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewAgeBand
+		dataType: string
+		lineageTag: a11f9303-8d54-48ea-a14d-c52476554d39
+		summarizeBy: none
+		sourceColumn: ReviewAgeBand
+		sortByColumn: ReviewAgeBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Compound
+		dataType: double
+		formatString: 0.000
+		lineageTag: d51d4893-4236-4c84-b7da-044c9524a95e
+		summarizeBy: none
+		sourceColumn: Compound
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sentiment
+		dataType: string
+		lineageTag: 17fc5c5c-a141-4587-91a9-fb22806737fa
+		summarizeBy: none
+		sourceColumn: Sentiment
+		sortByColumn: SentimentOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatingSentimentAgreement
+		dataType: string
+		lineageTag: 8c370a97-6540-4ee7-993c-2bb33e3e4b0c
+		summarizeBy: none
+		sourceColumn: RatingSentimentAgreement
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewText
+		dataType: string
+		lineageTag: 11545064-67bf-486e-b76e-53b5b010ca17
+		summarizeBy: none
+		sourceColumn: ReviewText
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReviewAgeBandOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 28803513-29bc-40b9-800e-48be162d9923
+		summarizeBy: none
+		sourceColumn: ReviewAgeBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SatisfactionOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b4a9bd40-60c9-4db5-9889-9e0059506e25
+		summarizeBy: none
+		sourceColumn: SatisfactionOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SentimentOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 282ea224-aba8-4f4a-8b54-5727d715811f
+		summarizeBy: none
+		sourceColumn: SentimentOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'McDonalds Reviews' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "FactReviews.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    BlankToNull = Table.ReplaceValue(PromotedHeaders, "", null, Replacer.ReplaceValue, {"Compound", "Sentiment", "RatingSentimentAgreement"}),
+				    ChangedType = Table.TransformColumnTypes(BlankToNull, {{"ReviewID", Int64.Type}, {"StoreID", type text}, {"Rating", Int64.Type}, {"SatisfactionGroup", type text}, {"TextEligible", type logical}, {"WordCount", Int64.Type}, {"ReviewAge", type text}, {"ReviewAgeMonths", type number}, {"ReviewAgeBand", type text}, {"Compound", type number}, {"Sentiment", type text}, {"RatingSentimentAgreement", type text}, {"ReviewText", type text}}, "en-US"),
+				    RenamedStars = Table.RenameColumns(ChangedType, {{"Rating", "Stars"}}),
+				    AddBandOrder = Table.AddColumn(RenamedStars, "ReviewAgeBandOrder", each if [ReviewAgeBand] = "< 1 year" then 1 else if [ReviewAgeBand] = "1-2 years" then 2 else if [ReviewAgeBand] = "3-4 years" then 3 else if [ReviewAgeBand] = "5-6 years" then 4 else 5, Int64.Type),
+				    AddSatOrder = Table.AddColumn(AddBandOrder, "SatisfactionOrder", each if [SatisfactionGroup] = "Low" then 1 else if [SatisfactionGroup] = "Neutral" then 2 else 3, Int64.Type),
+				    AddSentOrder = Table.AddColumn(AddSatOrder, "SentimentOrder", each if [Sentiment] = "Negative" then 1 else if [Sentiment] = "Neutral" then 2 else if [Sentiment] = "Positive" then 3 else 4, Int64.Type)
+				in
+				    AddSentOrder
+
+	annotation PBI_ResultType = Table
+

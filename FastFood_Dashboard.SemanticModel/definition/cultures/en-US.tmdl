@@ -1,0 +1,628 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "mcdonalds_reviews.total_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Total Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reviews analysed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.average_rating": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Average Rating"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average rating (1-5)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Avg rating": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.high_satisfaction_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "High Satisfaction %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "High satisfaction (4-5)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.low_satisfaction_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Low Satisfaction %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Low satisfaction (1-2)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Low-sat %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.net_satisfaction_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Net Satisfaction Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Net satisfaction": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.eligible_text_reviews": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Eligible Text Reviews"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Written reviews": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.avg_sentiment_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Avg Sentiment Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mean compound score": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.positive_sentiment_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Positive Sentiment %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Positive text": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.negative_sentiment_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Negative Sentiment %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Negative text": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.ratingsentiment_agreement_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Rating-Sentiment Agreement %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Text agrees with stars": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.compound": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Compound"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Score": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.reviewtext": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "ReviewText"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Review": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.low_sat__ci_lower": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Low Sat % CI Lower"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "95% CI low": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "mcdonalds_reviews.low_sat__ci_upper": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "McDonalds Reviews",
+			          "ConceptualProperty": "Low Sat % CI Upper"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "95% CI high": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.aspect_mentions": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Aspect Mentions"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mentions": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Reviews with an aspect": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.negative_aspect_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Negative Aspect Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Negative rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Negative mention rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.rating_impact_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Rating Impact Gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Impact gap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.priority_score": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Priority Score"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Priority": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.top_priority_aspect": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Top Priority Aspect"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Top priority aspect": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.avg_rating__negative_mention": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Avg Rating | Negative Mention"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "With negative mention": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.avg_rating__no_negative_mention": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Avg Rating | No Negative Mention"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Without": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.top_negative_aspect_store": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "Top Negative Aspect (store)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Most negative aspect": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.aspectsentiment": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "AspectSentiment"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sentiment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.aspectscore": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "AspectScore"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Score": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "reviewaspects.evidencesnippet": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ReviewAspects",
+			          "ConceptualProperty": "EvidenceSnippet"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Evidence (customer wording)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "aspects.odds_ratio_negative_mention": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Aspects",
+			          "ConceptualProperty": "Odds Ratio (Negative Mention)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Odds ratio": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "stores.storelabel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Stores",
+			          "ConceptualProperty": "StoreLabel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Restaurant": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,86 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "McDonalds Reviews",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 349,
+            "y": 219
+          },
+          "nodeIndex": "ReviewAspects",
+          "nodeLineageTag": "b02e86c7-9f32-4a18-8c09-ca1309f7b37d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 691,
+            "y": 134
+          },
+          "nodeIndex": "Aspects",
+          "nodeLineageTag": "c0da988c-2d44-4d4e-9d86-6c82902387b3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 975,
+            "y": 109.5
+          },
+          "nodeIndex": "AspectOddsRatios",
+          "nodeLineageTag": "0968e217-f57f-42f1-898d-8610f51a157e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1259,
+            "y": 97.5
+          },
+          "nodeIndex": "Stores",
+          "nodeLineageTag": "74905036-4165-46d0-b281-d5b6147425b5",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
